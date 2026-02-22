@@ -47,20 +47,28 @@ export function useAgentStream() {
 
       const reader = response.body!.getReader();
       const decoder = new TextDecoder();
+      // Buffer handles lines split across chunk boundaries
+      let buffer = "";
 
       while (true) {
         const { done, value } = await reader.read();
         if (done) break;
 
-        const chunk = decoder.decode(value);
-        const lines = chunk.split("\n");
+        buffer += decoder.decode(value, { stream: true });
+        const lines = buffer.split("\n");
+        buffer = lines.pop() ?? "";
 
         for (const line of lines) {
           if (!line.startsWith("data: ")) continue;
           const raw = line.slice(6).trim();
           if (!raw) continue;
 
-          const event: StreamEvent = JSON.parse(raw);
+          let event: StreamEvent;
+          try {
+            event = JSON.parse(raw);
+          } catch {
+            continue;
+          }
 
           if (event.event === "agent_start" && event.agent) {
             setAgentStatuses((prev) => ({

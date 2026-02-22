@@ -16,6 +16,7 @@ const STEPS = [
 
 export function ClaimForm() {
   const [currentStep, setCurrentStep] = useState(1);
+  const [submitting, setSubmitting] = useState(false);
   const router = useRouter();
 
   const form = useForm<ClaimFormData>({
@@ -51,6 +52,10 @@ export function ClaimForm() {
   }
 
   function onSubmit(data: ClaimFormData) {
+    setSubmitting(true);
+    // Normalize airport codes to uppercase
+    data.departureAirport = data.departureAirport.toUpperCase().trim();
+    data.arrivalAirport = data.arrivalAirport.toUpperCase().trim();
     sessionStorage.setItem("claimData", JSON.stringify(data));
     router.push("/claim/results");
   }
@@ -99,7 +104,12 @@ export function ClaimForm() {
 
           <div className="flex justify-between mt-8 pt-6 border-t border-gray-100">
             {currentStep > 1 ? (
-              <button type="button" onClick={goBack} className="btn-secondary">
+              <button
+                type="button"
+                onClick={goBack}
+                disabled={submitting}
+                className="btn-secondary"
+              >
                 ← Back
               </button>
             ) : (
@@ -111,8 +121,37 @@ export function ClaimForm() {
                 Next →
               </button>
             ) : (
-              <button type="submit" className="btn-primary">
-                Analyze My Case →
+              <button
+                type="submit"
+                disabled={submitting}
+                className="btn-primary disabled:opacity-60 disabled:cursor-not-allowed flex items-center gap-2"
+              >
+                {submitting ? (
+                  <>
+                    <svg
+                      className="animate-spin w-4 h-4"
+                      fill="none"
+                      viewBox="0 0 24 24"
+                    >
+                      <circle
+                        className="opacity-25"
+                        cx="12"
+                        cy="12"
+                        r="10"
+                        stroke="currentColor"
+                        strokeWidth="4"
+                      />
+                      <path
+                        className="opacity-75"
+                        fill="currentColor"
+                        d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"
+                      />
+                    </svg>
+                    Sending…
+                  </>
+                ) : (
+                  "Analyze My Case →"
+                )}
               </button>
             )}
           </div>

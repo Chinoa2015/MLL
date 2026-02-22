@@ -8,19 +8,31 @@ export function CompensationCard({
   rightsResult: RightsResult;
 }) {
   const total = rightsResult.forAllPassengers.totalRecoverableNIS;
+  const perPax = rightsResult.perPassenger.totalRecoverableNIS;
+  const multiPax = total !== perPax;
 
   return (
     <div className="card">
-      <div className="flex items-start gap-4 mb-4">
-        <div className="flex-shrink-0 w-12 h-12 rounded-full bg-gold/20 flex items-center justify-center text-2xl">
+      {/* Hero total */}
+      <div className="bg-navy rounded-xl p-4 mb-5 text-center">
+        <p className="text-white/60 text-xs uppercase tracking-widest mb-1">
+          Total Estimated Recovery
+        </p>
+        <p className="text-4xl font-bold text-gold">
+          ₪{total.toLocaleString()}
+        </p>
+        {multiPax && (
+          <p className="text-white/50 text-xs mt-1">
+            ₪{perPax.toLocaleString()} × {Math.round(total / perPax)} passengers
+          </p>
+        )}
+      </div>
+
+      <div className="flex items-center gap-3 mb-4">
+        <div className="flex-shrink-0 w-8 h-8 rounded-full bg-gold/20 flex items-center justify-center text-lg">
           💰
         </div>
-        <div>
-          <h3 className="text-lg font-bold text-navy">Estimated Compensation</h3>
-          <p className="text-3xl font-bold text-gold mt-1">
-            ₪{total.toLocaleString("en-IL")} NIS
-          </p>
-        </div>
+        <h3 className="text-lg font-bold text-navy">Compensation Breakdown</h3>
       </div>
 
       <div className="space-y-3">
