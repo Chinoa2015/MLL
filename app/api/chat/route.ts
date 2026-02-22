@@ -26,31 +26,25 @@ Guidelines:
 export async function POST(req: Request) {
   const { messages } = await req.json();
 
-  const stream = anthropic.messages.stream({
-    model: "claude-sonnet-4-5",
+  // Use non-streaming call for reliability, return full response as single SSE event
+  const response = await anthropic.messages.create({
+    model: "claude-sonnet-4-6",
     max_tokens: 1024,
     system: SYSTEM_PROMPT,
     messages,
   });
 
+  const text =
+    response.content[0].type === "text" ? response.content[0].text : "";
+
+  const encoder = new TextEncoder();
   const readableStream = new ReadableStream({
-    async start(controller) {
-      const encoder = new TextEncoder();
-      try {
-        for await (const chunk of stream) {
-          if (
-            chunk.type === "content_block_delta" &&
-            chunk.delta.type === "text_delta"
-          ) {
-            controller.enqueue(
-              encoder.encode(`data: ${JSON.stringify({ text: chunk.delta.text })}\n\n`)
-            );
-          }
-        }
-        controller.enqueue(encoder.encode(`data: [DONE]\n\n`));
-      } finally {
-        controller.close();
-      }
+    start(controller) {
+      controller.enqueue(
+        encoder.encode(`data: ${JSON.stringify({ text })}\n\n`)
+      );
+      controller.enqueue(encoder.encode(`data: [DONE]\n\n`));
+      controller.close();
     },
   });
 
