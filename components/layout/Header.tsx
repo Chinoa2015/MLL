@@ -10,12 +10,20 @@ export function Header() {
             Refund<span className="text-gold">Expert</span>
           </span>
         </Link>
-        <Link
-          href="/claim"
-          className="bg-gold text-white text-sm font-semibold px-4 py-2 rounded-lg hover:bg-amber-500 transition-colors"
-        >
-          Start My Claim
-        </Link>
+        <div className="flex items-center gap-3">
+          <Link
+            href="/chat"
+            className="text-white/70 hover:text-white text-sm font-medium transition-colors"
+          >
+            💬 Ask AI
+          </Link>
+          <Link
+            href="/claim"
+            className="bg-gold text-white text-sm font-semibold px-4 py-2 rounded-lg hover:bg-amber-500 transition-colors"
+          >
+            Start My Claim
+          </Link>
+        </div>
       </div>
     </header>
   );

@@ -19,12 +19,20 @@ export default function Home() {
             calculates exactly what you&apos;re owed, and writes your demand
             letter and email — for free.
           </p>
-          <Link
-            href="/claim"
-            className="inline-block bg-gold text-white font-bold text-lg px-10 py-4 rounded-xl hover:bg-amber-500 transition-colors shadow-lg"
-          >
-            Check My Rights →
-          </Link>
+          <div className="flex flex-col sm:flex-row gap-4 justify-center">
+            <Link
+              href="/claim"
+              className="inline-block bg-gold text-white font-bold text-lg px-10 py-4 rounded-xl hover:bg-amber-500 transition-colors shadow-lg"
+            >
+              Check My Rights →
+            </Link>
+            <Link
+              href="/chat"
+              className="inline-block bg-white/10 hover:bg-white/20 text-white font-semibold text-lg px-8 py-4 rounded-xl transition-colors border border-white/20"
+            >
+              💬 Ask AI First
+            </Link>
+          </div>
           <p className="text-white/40 text-sm mt-4">
             Free · No registration · Takes 2 minutes
           </p>
