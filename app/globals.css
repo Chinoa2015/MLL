@@ -1,0 +1,43 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-navy: #0A1628;
+  --color-gold: #D4A843;
+}
+
+/* Utility classes for reuse */
+.input-field {
+  @apply w-full px-4 py-2.5 border border-gray-300 rounded-lg text-gray-800 focus:outline-none focus:ring-2 focus:ring-amber-400 focus:border-transparent transition-all;
+}
+
+.btn-primary {
+  @apply inline-block bg-amber-500 text-white font-semibold px-6 py-2.5 rounded-lg hover:bg-amber-600 transition-colors cursor-pointer;
+}
+
+.btn-secondary {
+  @apply inline-block border border-gray-300 text-gray-700 font-medium px-4 py-2 rounded-lg hover:bg-gray-100 transition-colors cursor-pointer;
+}
+
+.card {
+  @apply bg-white rounded-2xl shadow-sm border border-gray-200 p-6;
+}
+
+.text-navy {
+  color: #0A1628;
+}
+
+.text-gold {
+  color: #D4A843;
+}
+
+.bg-navy {
+  background-color: #0A1628;
+}
+
+.bg-gold {
+  background-color: #D4A843;
+}
+
+.border-gold {
+  border-color: #D4A843;
+}
